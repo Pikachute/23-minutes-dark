@@ -1,0 +1,22 @@
+TWENTY-THREE MINUTES DARK
+
+ON A COMPUTER
+1. Unzip the whole folder first. Don't open the game from inside the zip.
+2. Double-click index.html. No internet needed.
+
+ON A PHONE
+Phones need the game as a web link, not a zip. Put this unzipped folder on any
+free web host (for example, drag it onto app.netlify.com/drop), then send people the link.
+1. Open the link in Safari (iPhone) or Chrome (Android).
+2. Wait for "Saved on this device" under the buttons.
+3. Tap "Add to phone". On iPhone: Share, then "Add to Home Screen".
+4. Open it once from the new icon while you still have signal.
+After that it works with no signal.
+
+The game saves after every decision. Press Continue to pick up where you were.
+If it runs slowly or warms the phone, open Settings and turn off "High quality graphics".
+
+
+Credits
+3D library: three.js, MIT licence (lib/LICENSE-three.txt).
+Fonts: Libre Caslon Display, Libre Caslon Text and Public Sans, SIL Open Font License (see the fonts folder).

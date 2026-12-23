@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="23 Minutes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Twenty-Three Minutes Dark</title>
+<meta name="claude:search" content="A story-driven courtroom mystery game, similar to a detective visual novel. The player is a prosecutor who spends six days on a murder case: searching 3D crime scenes, questioning witnesses who may lie, collecting evidence and cross-examining in court. Stormy, cinematic 3D locations with illustrated characters and several endings.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="por" aria-hidden="true"></div>
+<div id="hots" hidden></div>
+
+<header id="hud" hidden>
+  <div id="place"></div>
+  <div id="cred" class="meter" role="status" hidden></div>
+  <nav><button id="fast" aria-pressed="false">Skip text</button><button id="b-file">Case file</button><button id="b-menu">Menu</button></nav>
+</header>
+<div id="toast" role="status" hidden></div>
+<div id="tools" hidden><button id="lookl" aria-label="Look left">&#8592;</button><button id="lookr" aria-label="Look right">&#8594;</button><button id="hint">Hint</button><span id="left"></span><button id="leave"></button></div>
+
+<main id="play">
+  <section id="choices" aria-label="Your choices" hidden></section>
+  <section id="tst" aria-label="Testimony" hidden><h2 id="t-title"></h2><span id="t-n"></span><div><button id="t-prev">Previous</button><button id="t-next">Next</button><button id="t-press">Press this line</button><button id="t-show" class="red">Present evidence</button><button id="t-rest"></button></div></section>
+  <section id="dlg" hidden><div id="ava" hidden></div><div id="trust" class="meter" hidden></div><h2 id="who"></h2><p id="text" aria-hidden="true"></p><i id="more" aria-hidden="true"></i></section>
+</main>
+<div id="live" aria-live="polite"></div>
+<div id="shout" aria-hidden="true" hidden></div>
+
+<section id="got" class="modal" role="dialog" aria-labelledby="got-name" hidden><div class="slip"><div id="got-pic"><canvas id="evc" width="520" height="520"></canvas></div><div><p>New evidence</p><h2 id="got-name"></h2><p id="got-text"></p><button id="got-ok" class="red">Add to case file</button></div></div></section>
+
+<section id="file" class="modal" role="dialog" aria-labelledby="file-q" hidden><div class="folder">
+  <div id="tabs" role="tablist"><button role="tab" data-t="ev">Evidence</button><button role="tab" data-t="st">Statements</button><button role="tab" data-t="pe">People</button><button role="tab" data-t="tr">Transcript</button></div>
+  <div class="sheet"><header><h2 id="file-q"></h2><button id="file-x">Close</button></header><div class="cols"><div id="list"></div><aside id="detail"><div id="d-pic"></div><h3 id="d-name"></h3><p id="d-text"></p><button id="d-go" class="red">Present this</button></aside></div></div>
+</div></section>
+
+<section id="menu" class="modal" role="dialog" aria-labelledby="m-h" hidden><div class="slip col"><h2 id="m-h">Settings</h2>
+  <label for="o-music">Music <input id="o-music" type="range" min="0" max="1" step=".05"></label><label for="o-fx">Sound effects <input id="o-fx" type="range" min="0" max="1" step=".05"></label><label for="o-speed">Text speed <input id="o-speed" type="range" min="0" max="3" step="1"></label><label for="o-hq">High quality graphics <input id="o-hq" type="checkbox"></label>
+  <div id="m-replay"><h3>Replay from the start of a day</h3><div id="m-days" class="row"></div></div><div class="row"><button id="m-close" class="red">Back to the game</button><button id="m-full">Full screen</button><button id="m-title">Title screen</button></div></div></section>
+
+<div id="card" hidden></div>
+
+<section id="title" hidden><h1>Twenty-Three Minutes Dark</h1><p>You are the prosecutor. The case is simple, the witness is perfect, and the man in the cell says he didn't do it.</p><div><button id="t-cont" class="red" hidden>Continue</button><button id="t-new" class="red">New case</button><button id="t-opt">Settings</button><button id="t-add" hidden>Add to phone</button></div><p id="t-off" hidden></p></section>
+
+<section id="ending" hidden><div class="slip col"><h2 id="end-title"></h2><p id="end-text"></p><dl id="end-stats"></dl><h3>Try another path</h3><div id="end-days" class="row"></div><div class="row"><button id="e-title" class="red">Title screen</button></div></div></section>
+<div id="load">Opening the case file&hellip;</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="lib/Reflector.js"></script>
+<script src="js/world-kit.js"></script>
+<script src="js/world.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/story.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
